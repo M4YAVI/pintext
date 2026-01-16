@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>{{ profile_user.username }}</h2>
+    {% if profile_user.profile_picture %}
+    <img src="{{ profile_user.profile_picture.url }}" alt="{{ profile_user.username }}"
+        style="max-width: 150px; border-radius: 50%;">
+    {% endif %}
+    {% if profile_user.bio %}
+    <p>{{ profile_user.bio }}</p>
+    {% endif %}
+    <p class="meta">
+        Followers: {{ profile_user.followers.count }} | Following: {{ profile_user.following.count }}
+    </p>
+</div>
+
+<h3>Quotes by {{ profile_user.username }}</h3>
+{% for quote in quotes %}
+<div class="card">
+    <blockquote style="font-size:1.1em; font-style:italic;">"{{ quote.content|linebreaksbr }}"</blockquote>
+    <div class="meta">
+        — {{ quote.author }}
+    </div>
+</div>
+{% empty %}
+<p>No quotes yet.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Latest Quotes</h2>
+
+{% for quote in quotes %}
+<div class="card">
+    <blockquote style="font-size:1.2em; font-style:italic; margin:0 0 10px 0;">
+        <a href="{% url 'pin_quotes:detail' quote.id %}" style="text-decoration:none; color:inherit; border:none;">"{{
+            quote.content|linebreaksbr }}"</a>
+    </blockquote>
+    <div class="meta">
+        — {{ quote.author }} {% if quote.source %}({{ quote.source }}){% endif %}
+        <br>
+        <small>
+            By <a href="{% url 'users:profile' quote.created_by.username %}">{{ quote.created_by.username }}</a>
+            | <form action="{% url 'bookmarks:toggle' quote.id %}" method="post" style="display:inline">{% csrf_token
+                %}<button type="submit"
+                    style="background:none; border:none; padding:0; color:#333; border-bottom:1px dotted #333; cursor:pointer;">Bookmark</button>
+            </form>
+            | {{ quote.comments.count }} Comments
+        </small>
+    </div>
+    <div class="tags" style="margin-top:5px; font-size:0.9em;">
+        {% for tag in quote.tags.all %}
+        <a href="{% url 'pin_quotes:list_by_tag' tag.slug %}" style="color:#666;">#{{ tag.name }}</a>
+        {% endfor %}
+    </div>
+</div>
+{% empty %}
+<p>No quotes yet. <a href="/quotes/new/">Add one!</a></p>
+{% endfor %}
+{% endblock %}
